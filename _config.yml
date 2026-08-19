@@ -100,13 +100,6 @@ theme: firefly
 
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment
-deploy:
-  type: wrangler
-  target: pages
-  project_name: firefly  # 需要先在 Cloudflare Pages 控制台创建一个空项目
-  branch: main
-  skip_bundle: true  # 建议开启，可以跳过打包步骤[citation:2]
-  # 集成 Decap CMS 需要的 OAuth 配置
 cms:
   auth:
     client_id: Ov23li7qfl0ueZBLWxTT    # 替换成你的
