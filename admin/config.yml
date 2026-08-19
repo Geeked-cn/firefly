@@ -1,0 +1,26 @@
+backend:
+  name: github
+  repo: Geeked-cn/firefly   # 【⚠️必须修改】改成你的 GitHub 用户名/仓库名 (例如: Geek-cn/Geek-cn.github.io)
+  branch: main            # 你的源码主分支名（main 或 master）
+  commit_messages:
+    create: "Create {{slug}}" # 创建文章时的提交信息
+    update: "Update {{slug}}" # 更新文章时的提交信息
+    delete: "Delete {{slug}}" # 删除文章时的提交信息
+
+# 媒体文件（图片）存放位置。这样上传的图片会存在 GitHub 的 source/images 目录下
+media_folder: "source/images"
+public_folder: "/images"
+
+# 文章编辑器的配置
+collections:
+  - name: "posts"               # 文章分类名
+    label: "博客文章"            # 后台显示的标签名
+    folder: "source/_posts"      # 【非常重要】文章在 GitHub 上的存放路径，必须指向 Hexo 的 _posts
+    create: true                 # 允许新建文章
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}" # 文章生成的文件名格式
+    fields:                      # 定义文章编辑界面有哪些输入框
+      - { label: "标题", name: "title", widget: "string" }
+      - { label: "发布日期", name: "date", widget: "datetime" }
+      - { label: "分类", name: "categories", widget: "string", required: false }
+      - { label: "标签", name: "tags", widget: "list", required: false }
+      - { label: "正文", name: "body", widget: "markdown" }
