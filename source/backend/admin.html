@@ -4,6 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>我的 Hexo 博客后台</title>
+    
+    <!-- ⚠️ 新增的这行 script 是最关键的！告诉 CMS 配置文件在哪里 -->
+    <script>
+    window.CMS_CONFIG_URL = "/backend/config.yml";
+    </script>
+
     <!-- 引入 Decap CMS 核心代码 -->
     <script src="https://unpkg.com/netlify-cms@^2.0.0/dist/netlify-cms.js"></script>
   </head>
