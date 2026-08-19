@@ -1,4 +1,4 @@
-﻿# Hexo Configuration
+# Hexo Configuration
 ## Docs: https://hexo.io/docs/configuration.html
 ## Source: https://github.com/hexojs/hexo/
 
@@ -13,7 +13,7 @@ timezone: ''
 
 # URL
 ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
-url: http://blog.longten.dpdns.org
+url: http://example.com
 permalink: :year/:month/:day/:title/
 permalink_defaults:
 pretty_urls:
@@ -101,4 +101,13 @@ theme: firefly
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:
-  type: ''
+  type: wrangler
+  target: pages
+  project_name: firefly  # 需要先在 Cloudflare Pages 控制台创建一个空项目
+  branch: main
+  skip_bundle: true  # 建议开启，可以跳过打包步骤[citation:2]
+  # 集成 Decap CMS 需要的 OAuth 配置
+cms:
+  auth:
+    client_id: Ov23li7qfl0ueZBLWxTT    # 替换成你的
+    client_secret: fef2d573f6aa0b4f8595e0e5b2d912ba8bfe6756 # 替换成你的
